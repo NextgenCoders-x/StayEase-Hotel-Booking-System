@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="admin-dashboard">
+    <h2>Admin Dashboard</h2>
+    <div class="admin-grid">
+        <!-- Add Room Form -->
+        <div class="admin-card">
+            <h3>Add New Room</h3>
+            <form action="{{ url_for('add_room') }}" method="POST">
+                <div class="form-group">
+                    <label>Room Name</label>
+                    <input type="text" name="room_name" required>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" step="0.01" name="price" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Add Room</button>
+            </form>
+        </div>
+
+        <!-- Manage Rooms -->
+        <div class="admin-card span-2">
+            <h3>Manage Rooms</h3>
+            <div class="table-responsive">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Available</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in rooms %}
+                        <tr>
+                            <td>{{ r.id }}</td>
+                            <td>{{ r.room_name }}</td>
+                            <td>${{ r.price }}</td>
+                            <td>{{ 'Yes' if r.availability else 'No' }}</td>
+                            <td>
+                                <form action="{{ url_for('delete_room', room_id=r.id) }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn-danger btn-sm" onclick="return confirm('Delete room?');"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- All Bookings -->
+        <div class="admin-card span-3">
+            <h3>All Bookings</h3>
+            <div class="table-responsive">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for b in bookings %}
+                        <tr>
+                            <td>#{{ b.id }}</td>
+                            <td>{{ b.fullname }}</td>
+                            <td>{{ b.room_name }}</td>
+                            <td>{{ b.check_in }}</td>
+                            <td>{{ b.check_out }}</td>
+                            <td><span class="status-badge {{ b.status|lower }}">{{ b.status }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Manage Users -->
+        <div class="admin-card span-3">
+            <h3>Manage Users</h3>
+            <div class="table-responsive">
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users %}
+                        <tr>
+                            <td>{{ u.id }}</td>
+                            <td>{{ u.fullname }}</td>
+                            <td>{{ u.email }}</td>
+                            <td>{{ u.role }}</td>
+                            <td>
+                                {% if u.role != 'admin' %}
+                                <form action="{{ url_for('delete_user', user_id=u.id) }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn-danger btn-sm" onclick="return confirm('Delete user?');"><i class="fa-solid fa-trash"></i></button>
+                                </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

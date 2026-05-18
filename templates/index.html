@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="hero">
+    <div class="hero-content">
+        <h1>Welcome to <span class="highlight">StayEase</span></h1>
+        <p>Experience luxury, comfort, and unforgettable moments.</p>
+        <a href="{{ url_for('rooms') }}" class="btn-primary hero-btn">Explore Rooms</a>
+    </div>
+</header>
+
+<section class="services">
+    <h2 class="section-title">Our Premium Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <i class="fa-solid fa-wifi service-icon"></i>
+            <h3>Free High-Speed Wi-Fi</h3>
+            <p>Stay connected with our complimentary high-speed internet access across the hotel.</p>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-person-swimming service-icon"></i>
+            <h3>Luxury Pool</h3>
+            <p>Relax and unwind in our temperature-controlled rooftop pool.</p>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-utensils service-icon"></i>
+            <h3>Fine Dining</h3>
+            <p>Experience world-class cuisine prepared by award-winning chefs.</p>
+        </div>
+        <div class="service-card">
+            <i class="fa-solid fa-dumbbell service-icon"></i>
+            <h3>Fitness Center</h3>
+            <p>Keep up with your fitness routine in our fully-equipped gym.</p>
+        </div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2 class="section-title">What Our Guests Say</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p>"An absolutely phenomenal experience. The luxury suite was breathtaking and the service was top-notch."</p>
+            <h4>- Sarah Jenkins</h4>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <p>"Perfect location, beautiful rooms, and the food was amazing. Highly recommend StayEase for anyone visiting the city."</p>
+            <h4>- Michael Chen</h4>
+        </div>
+    </div>
+</section>
+{% endblock %}

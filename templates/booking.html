@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container" style="max-width: 600px;">
+    <div class="form-card">
+        <h2>Complete Your Booking</h2>
+        <div class="booking-summary">
+            <h3>{{ room.room_name }}</h3>
+            <p class="price-highlight">${{ room.price }} / night</p>
+            <p>{{ room.description }}</p>
+        </div>
+        <hr>
+        <form action="{{ url_for('book', room_id=room.id) }}" method="POST" id="bookingForm">
+            <div class="form-group">
+                <label for="check_in">Check-in Date</label>
+                <input type="date" id="check_in" name="check_in" required>
+            </div>
+            <div class="form-group">
+                <label for="check_out">Check-out Date</label>
+                <input type="date" id="check_out" name="check_out" required>
+            </div>
+            <div class="form-group">
+                <label for="guests">Number of Guests</label>
+                <input type="number" id="guests" name="guests" min="1" max="5" value="1" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required placeholder="Enter phone number">
+            </div>
+            <!-- FIX: Removed the onclick="return confirmBooking()" which was blocking submission silently -->
+            <button type="submit" class="btn-primary btn-block">Confirm Booking</button>
+            <a href="{{ url_for('rooms') }}" class="btn-outline btn-block" style="text-align: center; margin-top: 10px;">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

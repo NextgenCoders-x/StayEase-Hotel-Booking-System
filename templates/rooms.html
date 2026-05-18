@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="rooms-header">
+    <h2 class="section-title">Available Rooms</h2>
+    <div class="search-filter">
+        <form action="{{ url_for('rooms') }}" method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search rooms..." value="{{ request.args.get('search', '') }}">
+            <input type="number" name="max_price" placeholder="Max Price" value="{{ request.args.get('max_price', '') }}">
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-search"></i> Search</button>
+        </form>
+    </div>
+</div>
+
+<div class="rooms-grid">
+    {% for room in rooms %}
+    <div class="room-card">
+        <!-- Dynamically load the image from database -->
+        <div class="room-image" style="background-image: url('{{ url_for('static', filename='images/' ~ room.image) }}');">
+            <div class="room-price">${{ room.price }} / night</div>
+        </div>
+        <div class="room-details">
+            <h3>{{ room.room_name }}</h3>
+            <p>{{ room.description }}</p>
+            <div class="room-amenities">
+                <span><i class="fa-solid fa-bed"></i></span>
+                <span><i class="fa-solid fa-bath"></i></span>
+                <span><i class="fa-solid fa-wifi"></i></span>
+                <span><i class="fa-solid fa-tv"></i></span>
+            </div>
+            <a href="{{ url_for('book', room_id=room.id) }}" class="btn-primary btn-block">Book Now</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="no-results">
+        <h3>No rooms found matching your criteria.</h3>
+        <p>Please try a different search or clear your filters.</p>
+        <a href="{{ url_for('rooms') }}" class="btn-outline">Clear Filters</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
